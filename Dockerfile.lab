@@ -1,0 +1,8 @@
+FROM python:3.13-slim
+WORKDIR /app
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PYTHONUTF8=1
+COPY g2.py ./
+COPY final ./final
+USER 10001
+EXPOSE 18081
+CMD ["python", "g2.py", "lab", "--host", "0.0.0.0", "--profile", "vulnerable"]

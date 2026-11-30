@@ -1,0 +1,5 @@
+aig-model-scan==0.1.0
+pydantic-settings==2.10.1
+sentry-sdk==2.43.0
+openai==2.8.1
+ollama==0.6.3

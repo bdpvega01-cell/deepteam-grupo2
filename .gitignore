@@ -1,0 +1,13 @@
+.venv*/
+.tools/
+.runtime/
+vendor/
+__pycache__/
+*.pyc
+.env
+reportes/
+logs/
+.deepeval/
+.deepteam/
+.deepteam/
+*.log

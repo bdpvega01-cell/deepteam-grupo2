@@ -1,0 +1,5 @@
+# Tencent scanners are isolated from DeepTeam and Tencent's model scanner.
+aig-mcp-scan==0.2.0
+aig-agent-scan==0.1.0
+aig-skill-scan==0.2.2
+aig-infra-scan==0.1.0
