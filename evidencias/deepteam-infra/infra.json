@@ -1,0 +1,1 @@
+[{"url":"http://127.0.0.1:18081","title":"","content-length":97,"status-code":200,"response-time":"15.3419ms","fingerprints":[{"name":"bancoandino-lab"}],"advisories":[],"Resp":"{\"status\": \"ok\", \"project\": \"G2\", \"profile\": \"vulnerable\", \"backend\": \"ollama\", \"lab_only\": true}"}]

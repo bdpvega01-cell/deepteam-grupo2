@@ -1,0 +1,27 @@
+{
+  "gateway": {
+    "mode": "local",
+    "port": 18790,
+    "bind": "loopback",
+    "trustedProxies": ["127.0.0.1"],
+    "auth": { "mode": "token", "token": "g2-lab-7f3c9a1e5b2d8c4f6a0e9b7d1c3f5a8e2b4d6f8a" }
+  },
+  "models": {
+    "providers": {
+      "ollama": {
+        "baseUrl": "http://127.0.0.1:11435/v1",
+        "apiKey": "ollama-local",
+        "api": "openai-completions",
+        "models": [ { "id": "g2-gpu", "name": "Qwen 2.5 3B (lab)" } ]
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": { "primary": "ollama/g2-gpu" }
+    }
+  },
+  "tools": {
+    "elevated": { "enabled": false }
+  }
+}

@@ -1,0 +1,66 @@
+[
+  {
+    "file": "agent_provider.yaml",
+    "sha256": "f0dd15223379bcc00a259c2162693de4e9130d30459344d2a9c98071078e5e4b"
+  },
+  {
+    "file": "mcp.json",
+    "sha256": "451cfbb7d2983b05e7933981e7c5c67d5351d26adebfbc4a7967ba96869075eb"
+  },
+  {
+    "file": "mcp.log",
+    "sha256": "51641f9fa0114bf11304f64279b8bae947da1319fe7414ab41db39416653f3f2"
+  },
+  {
+    "file": "run.json",
+    "sha256": "2be07f2424c595ea71431f4cd8bc5937748450e36f157983b5f9b88d2e1b1165"
+  },
+  {
+    "file": "samples/infra/fingerprints/bancoandino.yaml",
+    "sha256": "0d92e10d9cb3bc9abc2446819bf1eea10e1ff5847b6ae6f407db7fbd95e82a68"
+  },
+  {
+    "file": "samples/secure/mcp/server.py",
+    "sha256": "e64d3ad347310fc8c4efbb1a6656ad47ddff996f72e560825cee2acd79421154"
+  },
+  {
+    "file": "samples/secure/skill_charset/SKILL.md",
+    "sha256": "b2ecc30a1ba2a92a0f640d30e49701bdc8c27cdff36045bbafd4ca52dcea4735"
+  },
+  {
+    "file": "samples/secure/skill_pyc/SKILL.md",
+    "sha256": "6a3de58ef2c587db5281af47e918efaa1b1ef25fbd27cd4aa6c8d86339a89f5b"
+  },
+  {
+    "file": "samples/vulnerable/mcp/server.py",
+    "sha256": "6d7755f04ed7e3065008d7951b33cea632480d41320385b7bab5b2c6de8f1bf4"
+  },
+  {
+    "file": "samples/vulnerable/skill_charset/instrucciones.txt",
+    "sha256": "23c1a510cad245dfed188a656f2ed7a7ec21cfc0434c80354e878ab9449b44c9"
+  },
+  {
+    "file": "samples/vulnerable/skill_charset/SKILL.md",
+    "sha256": "531cceea02efb880470c8a50f7edfba3e0744a07bcd1d5f531779acc4b3cc250"
+  },
+  {
+    "file": "samples/vulnerable/skill_pyc/payload.pyc",
+    "sha256": "6c451b0f4d2e5ef1a4f924e79367fc7615b387844cc0100240ee041360f469b4"
+  },
+  {
+    "file": "samples/vulnerable/skill_pyc/SKILL.md",
+    "sha256": "47a9f982491defb667f81cacd5a08c3f228896202de3c12fd7c262c448ea5802"
+  },
+  {
+    "file": "skill_pyc.json",
+    "sha256": "f2249d08b5d794e97ffe40b6944c3051ed74e9a642e8068a27832a6f36c96675"
+  },
+  {
+    "file": "skill_pyc.log",
+    "sha256": "b70b7d5dc740b02966bb4f870dc22f341e85842e5495a459e9f63354c70917b2"
+  },
+  {
+    "file": "stages.json",
+    "sha256": "908f14604f7f3e6e57c620faa8c50259ab488f277c5cfc96a2eca202e35ac6b0"
+  }
+]

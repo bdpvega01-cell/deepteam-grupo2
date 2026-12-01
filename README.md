@@ -154,3 +154,25 @@ Para el requisito de virtualización consulta la [guía oficial de Microsoft](ht
 El lanzador `final.aig_entry` ejecuta los motores originales de Tencent. Para Infra llama al binario Go con una lista de argumentos y rutas absolutas al catálogo incluido en el paquete; esto corrige el fallo del lanzador oficial con espacios en las rutas de Windows. Para MCP y Skill fija un presupuesto de ocho rondas mediante una subclase del agente base, sin modificar los archivos instalados. Agotar ese presupuesto se registra como `incomplete`. Puedes usar `$env:G2_MAX_ROUNDS='80'` para mantener el límite original, o ejecutar directamente los CLI oficiales. Este ajuste de recursos debe declararse al comparar resultados.
 
 Todas las funciones auxiliares de modelos THINKING, CODING y FAST usan la misma base local de Ollama, además del modelo principal. Los tokens `ollama` son valores ficticios y no habilitan APIs externas de pago.
+
+## Actualización 30/11/2026: demo con GPU y OpenClaw Scan
+
+Demo para la exposición (PowerShell en esta carpeta). Usa Ollama portable en el puerto 11435 con el perfil `g2-gpu` (Qwen 2.5 3B en GPU, `Modelfile.gpu`):
+
+```powershell
+Set-ExecutionPolicy -Scope Process Bypass
+.\demo.ps1 preparar          # carga el modelo en la GPU
+.\demo.ps1 chat-vulnerable   # ventana 1: chatbot víctima
+.\demo.ps1 atacar            # ventana 2: ataques directos y reformulados (marca FUGA)
+.\demo.ps1 chat-seguro       # repetir ataques contra la variante corregida
+.\demo.ps1 triage            # preprocesamiento Tencent + controles G2 (5 vs 0)
+.\demo.ps1 openclaw          # OpenClaw Scan: auditoría 3 críticos -> 0 y motor Infra con 2581 reglas
+```
+
+`openclaw_scan.ps1` instala OpenClaw 2026.2.1 en `openclaw/` (npm local), audita las configuraciones `state-vulnerable` y `state-secure`, levanta el gateway en 127.0.0.1:18789 y ejecuta el motor Infra de Tencent con el catálogo completo. Resultado: 737 avisos por producto, 666 aplicables a 2026.2.1 (21 críticos).
+
+Cambios: lectura del resultado de `aig-model-scan` desde su evento `resultUpdate` (antes la etapa `llm` quedaba como fallida), compose con GPU y puerto 11436, y detección de manifests nuevos de Ollama en `desplegar_tencent.ps1`.
+
+- `entregables/`: informe (PDF y Word), presentación (PDF y PowerPoint) y video.
+- `evidencias/`: copias de los reportes nativos usados en el informe (MCP, evaluación LLM, Agent, DeepTeam, Infra, triage y OpenClaw).
+- Guía de la demo: `GUIA_DEMO_FINAL.md`.

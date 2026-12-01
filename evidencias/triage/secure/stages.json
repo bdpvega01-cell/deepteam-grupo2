@@ -1,0 +1,12 @@
+[
+  {
+    "engine": "Tencent pre_scan",
+    "status": "completed",
+    "detail": "Componentes originales de MCP y Skill. Indicadores candidatos, sin evaluación LLM."
+  },
+  {
+    "engine": "G2 file policy",
+    "status": "completed",
+    "detail": "Controles propios de bytecode, UTF-8 e instrucciones en metadatos."
+  }
+]

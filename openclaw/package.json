@@ -1,0 +1,6 @@
+{
+  "name": "g2-openclaw-lab",
+  "private": true,
+  "description": "OpenClaw 2026.2.1 (versión antigua a propósito) para el laboratorio G2",
+  "dependencies": { "openclaw": "2026.2.1" }
+}

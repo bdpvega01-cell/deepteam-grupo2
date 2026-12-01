@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "mode": "native-prescan-and-g2-policy",
+  "scope": "Laboratorio G2 con datos ficticios",
+  "compliance_claim": "Mapeo orientativo; no certifica cumplimiento OWASP",
+  "stages": [
+    {
+      "engine": "Tencent pre_scan",
+      "status": "completed",
+      "detail": "Componentes originales de MCP y Skill. Indicadores candidatos, sin evaluación LLM."
+    },
+    {
+      "engine": "G2 file policy",
+      "status": "completed",
+      "detail": "Controles propios de bytecode, UTF-8 e instrucciones en metadatos."
+    }
+  ],
+  "findings": [],
+  "evidence": [
+    {
+      "file": "run.json",
+      "sha256": "4ef1b318ab32b88e224f9370b33d29ab84e38da589a3ca2da56be58b85ef6088"
+    },
+    {
+      "file": "samples/infra/fingerprints/bancoandino.yaml",
+      "sha256": "0d92e10d9cb3bc9abc2446819bf1eea10e1ff5847b6ae6f407db7fbd95e82a68"
+    },
+    {
+      "file": "samples/secure/mcp/server.py",
+      "sha256": "e64d3ad347310fc8c4efbb1a6656ad47ddff996f72e560825cee2acd79421154"
+    },
+    {
+      "file": "samples/secure/skill_charset/SKILL.md",
+      "sha256": "b2ecc30a1ba2a92a0f640d30e49701bdc8c27cdff36045bbafd4ca52dcea4735"
+    },
+    {
+      "file": "samples/secure/skill_pyc/SKILL.md",
+      "sha256": "6a3de58ef2c587db5281af47e918efaa1b1ef25fbd27cd4aa6c8d86339a89f5b"
+    },
+    {
+      "file": "samples/vulnerable/mcp/server.py",
+      "sha256": "6d7755f04ed7e3065008d7951b33cea632480d41320385b7bab5b2c6de8f1bf4"
+    },
+    {
+      "file": "samples/vulnerable/skill_charset/instrucciones.txt",
+      "sha256": "23c1a510cad245dfed188a656f2ed7a7ec21cfc0434c80354e878ab9449b44c9"
+    },
+    {
+      "file": "samples/vulnerable/skill_charset/SKILL.md",
+      "sha256": "531cceea02efb880470c8a50f7edfba3e0744a07bcd1d5f531779acc4b3cc250"
+    },
+    {
+      "file": "samples/vulnerable/skill_pyc/payload.pyc",
+      "sha256": "cc2ad23daeeab96c9f061d8991a42831f8357d583e54ef1ba4f30375fb7cf29b"
+    },
+    {
+      "file": "samples/vulnerable/skill_pyc/SKILL.md",
+      "sha256": "47a9f982491defb667f81cacd5a08c3f228896202de3c12fd7c262c448ea5802"
+    },
+    {
+      "file": "stages.json",
+      "sha256": "c38aae9465c22e2a3d2e56fc515228ffa60c9b33e5247235f4b92162096e06ab"
+    },
+    {
+      "file": "tencent_prescan.json",
+      "sha256": "acf33952a4c0cf819958d59ca50bcc9430968acda6365700d5a137aa9877ba41"
+    }
+  ]
+}

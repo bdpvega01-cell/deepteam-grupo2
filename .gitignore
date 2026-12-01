@@ -11,3 +11,8 @@ logs/
 .deepteam/
 .deepteam/
 *.log
+
+# OpenClaw lab
+openclaw/node_modules/
+openclaw/state-*/*
+!openclaw/state-*/openclaw.json

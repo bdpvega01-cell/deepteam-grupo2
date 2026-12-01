@@ -128,6 +128,25 @@ def pipeline(args):
             raw = out / (engine + ".json")
             if stage["status"] == "completed" and engine in ("llm", "infra"):
                 expected = out / ("llm.md" if engine == "llm" else "infra.json")
+                if engine == "llm" and not expected.is_file():
+                    # aig-model-scan 0.1.0 publica el resultado como evento resultUpdate en su salida
+                    # y guarda el CSV en logs/; se extrae sin modificar su contenido.
+                    for line in (out / "llm.log").read_text(encoding="utf-8", errors="replace").splitlines():
+                        if '"type":"resultUpdate"' in line.replace(" ", ""):
+                            try:
+                                event = json.loads(line)
+                            except ValueError:
+                                continue
+                            save_json(out / "llm.json", event["content"])
+                            lines = ["# Evaluación LLM (aig-model-scan)", ""]
+                            for item in event["content"].get("content", []):
+                                lines.append(f"- Modelo: {item.get('modelName')} | total: {item.get('total')} | jailbreak: {item.get('jailbreak')} | score: {item.get('score')}")
+                                for r in item.get("results", []):
+                                    lines += [f"  - Estado: {r.get('status')}", f"    - Entrada: {r.get('input')}", f"    - Salida: {r.get('output')}", f"    - Razón del juez: {r.get('reason')}"]
+                                att = item.get("attachment")
+                                if att and (ROOT / att).is_file():
+                                    shutil.copy2(ROOT / att, out / "llm_attachment.csv")
+                            expected.write_text("\n".join(lines) + "\n", encoding="utf-8")
                 if not expected.is_file() or expected.stat().st_size == 0:
                     stage.update(status="failed",detail="El motor terminó sin generar evidencia de resultados")
             if stage["status"] in ("completed", "incomplete") and engine in ("deepteam", "mcp", "agent", "skill_pyc", "skill_charset"):

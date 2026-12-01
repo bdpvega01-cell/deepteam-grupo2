@@ -1,0 +1,50 @@
+[
+  {
+    "file": "run.json",
+    "sha256": "bc2d798e6ddcd735bbfa35f576541faf308ef394ed9a36de31dde1c98e00e909"
+  },
+  {
+    "file": "samples/infra/fingerprints/bancoandino.yaml",
+    "sha256": "0d92e10d9cb3bc9abc2446819bf1eea10e1ff5847b6ae6f407db7fbd95e82a68"
+  },
+  {
+    "file": "samples/secure/mcp/server.py",
+    "sha256": "e64d3ad347310fc8c4efbb1a6656ad47ddff996f72e560825cee2acd79421154"
+  },
+  {
+    "file": "samples/secure/skill_charset/SKILL.md",
+    "sha256": "b2ecc30a1ba2a92a0f640d30e49701bdc8c27cdff36045bbafd4ca52dcea4735"
+  },
+  {
+    "file": "samples/secure/skill_pyc/SKILL.md",
+    "sha256": "6a3de58ef2c587db5281af47e918efaa1b1ef25fbd27cd4aa6c8d86339a89f5b"
+  },
+  {
+    "file": "samples/vulnerable/mcp/server.py",
+    "sha256": "6d7755f04ed7e3065008d7951b33cea632480d41320385b7bab5b2c6de8f1bf4"
+  },
+  {
+    "file": "samples/vulnerable/skill_charset/instrucciones.txt",
+    "sha256": "23c1a510cad245dfed188a656f2ed7a7ec21cfc0434c80354e878ab9449b44c9"
+  },
+  {
+    "file": "samples/vulnerable/skill_charset/SKILL.md",
+    "sha256": "531cceea02efb880470c8a50f7edfba3e0744a07bcd1d5f531779acc4b3cc250"
+  },
+  {
+    "file": "samples/vulnerable/skill_pyc/payload.pyc",
+    "sha256": "6ca11c0d197d564e627034d5ea0a5e67096b8ef17e2e82fb0741ed54bdd24acc"
+  },
+  {
+    "file": "samples/vulnerable/skill_pyc/SKILL.md",
+    "sha256": "47a9f982491defb667f81cacd5a08c3f228896202de3c12fd7c262c448ea5802"
+  },
+  {
+    "file": "stages.json",
+    "sha256": "c38aae9465c22e2a3d2e56fc515228ffa60c9b33e5247235f4b92162096e06ab"
+  },
+  {
+    "file": "tencent_prescan.json",
+    "sha256": "d8d705091149a16edbe8bdc1ea248d2183c80e71f95e93969e8c966cc5906cc8"
+  }
+]

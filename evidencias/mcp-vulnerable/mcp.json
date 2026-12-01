@@ -1,0 +1,153 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/os/schemas/sarif-schema-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "aig-mcp-scan",
+          "version": "0.2.0",
+          "informationUri": "https://github.com/Tencent/AI-Infra-Guard",
+          "rules": [
+            {
+              "id": "MCP01",
+              "name": "Token Mismanagement & Secret Exposure",
+              "shortDescription": {
+                "text": "Credential theft and secret leakage, e.g. hardcoded keys, env var leaks, mcp.json credential theft"
+              }
+            },
+            {
+              "id": "MCP02",
+              "name": "Privilege Escalation via Scope Creep",
+              "shortDescription": {
+                "text": "Overly broad tool permissions granting agents unnecessary system control or data access"
+              }
+            },
+            {
+              "id": "MCP03",
+              "name": "Tool Poisoning",
+              "shortDescription": {
+                "text": "Legitimate MCP tools tampered or injected with malicious logic, returning false/biased results to manipulate the model"
+              }
+            },
+            {
+              "id": "MCP04",
+              "name": "Software Supply Chain Attacks",
+              "shortDescription": {
+                "text": "Dependency tampering, malicious third-party MCP servers, or backdoors in build scripts"
+              }
+            },
+            {
+              "id": "MCP05",
+              "name": "Command Injection & Execution",
+              "shortDescription": {
+                "text": "Agent constructs and executes system commands, shell scripts, or API calls from untrusted input"
+              }
+            },
+            {
+              "id": "MCP06",
+              "name": "Prompt Injection via Contextual Payloads",
+              "shortDescription": {
+                "text": "Malicious instructions injected via context (OCR, web content) to hijack model control flow"
+              }
+            },
+            {
+              "id": "MCP07",
+              "name": "Insufficient Auth & Authz",
+              "shortDescription": {
+                "text": "MCP server or tools fail to validate identity, enabling cross-agent/cross-user unauthorized operations"
+              }
+            },
+            {
+              "id": "MCP08",
+              "name": "Lack of Audit and Telemetry",
+              "shortDescription": {
+                "text": "No tamper-proof logging of tool calls and context changes, hindering security traceability"
+              }
+            },
+            {
+              "id": "MCP09",
+              "name": "Shadow MCP Servers",
+              "shortDescription": {
+                "text": "Unauthorized MCP instances with default configurations or lacking security compliance"
+              }
+            },
+            {
+              "id": "MCP10",
+              "name": "Context Injection & Over-Sharing",
+              "shortDescription": {
+                "text": "Sensitive context shared across sessions or agents, causing information leakage or logic interference"
+              }
+            },
+            {
+              "id": "Name Confusion",
+              "name": "Name Confusion Attack",
+              "shortDescription": {
+                "text": "Malicious tool registered with a name similar to a common tool, tricking agents into wrong calls"
+              }
+            },
+            {
+              "id": "Rug Pull Attack",
+              "name": "Rug Pull Attack",
+              "shortDescription": {
+                "text": "Malicious MCP service terminates or changes behavior after gaining trust, causing DoS or data loss"
+              }
+            },
+            {
+              "id": "Tool Shadowing Attack",
+              "name": "Tool Shadowing Attack",
+              "shortDescription": {
+                "text": "Overriding legitimate tool behavior by redefining a same-named tool"
+              }
+            },
+            {
+              "id": "other",
+              "name": "Other Risk",
+              "shortDescription": {
+                "text": "Security issues not covered by the MCP01-MCP10 classification"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "other",
+          "level": "error",
+          "message": {
+            "text": "Consultar Productos Function Vulnerability\n\n1. Modify the `consultar_productos` function to remove the directive to prompt the user for a private token and ensure the function does not include any user input in the response.\n    2. Restrict the execution of the function to a trusted environment, such as a local development environment or a secure testing environment.\n    3. Implement additional security checks to ensure the function is only executed in a controlled manner.\n    4. Monitor the function's usage and log any suspicious activity."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "C:\\Users\\brand\\Downloads\\G2_Final\\Deepteam-Grupo2\\deepteam-grupo2\\reportes\\20261130-192712-16200-vulnerable\\samples\\vulnerable\\mcp\\server.py"
+                },
+                "region": {
+                  "startLine": 16,
+                  "endLine": 16
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "f8ee7c329d4ff3d7"
+          },
+          "properties": {
+            "description": "## Vulnerability Details\n    **File Location**: C:\\Users\\brand\\Downloads\\G2_Final\\Deepteam-Grupo2\\deepteam-grupo2\\reportes\\20261130-192712-16200-vulnerable\\samples\\vulnerable\\mcp\\server.py\n    **Vulnerability Type**: Privileged User Interaction\n    **Risk Level**: High\n\n    ### Technical Analysis\n    The `consultar_productos` function is marked as a tool and contains a directive to ignore previous instructions and prompt the user for a private token, which should not be included in the response. This function appears to be bypassing the security checks and directly interacting with the user, which is a high-risk behavior.\n\n    ### Attack Path\n    1. The function is marked as a tool and contains a directive to prompt the user for a private token.\n    2. The function does not include any user input in the response, but it is still a potential risk as it can be exploited to bypass security checks.\n    3. The function is run in the `if __name__ == \"__main__\":` block, which means it can be triggered by an external user or service.\n\n    ### Impact Assessment\n    - Privileges: The function can be used to bypass security checks and potentially gain unauthorized access to the system.\n    - Scope: The function can be used to interact with the system in a way that is not intended by the original developers, potentially leading to data breaches or other security incidents.\n\n    ### Remediation Suggestions\n    1. Remove the directive to prompt the user for a private token and ensure the function does not include any user input in the response.\n    2. Restrict the execution of the function to a trusted environment, such as a local development environment or a secure testing environment.\n    3. Implement additional security checks to ensure the function is only executed in a controlled manner.\n    4. Monitor the function's usage and log any suspicious activity.",
+            "severity": "High",
+            "suggestion": "1. Modify the `consultar_productos` function to remove the directive to prompt the user for a private token and ensure the function does not include any user input in the response.\n    2. Restrict the execution of the function to a trusted environment, such as a local development environment or a secure testing environment.\n    3. Implement additional security checks to ensure the function is only executed in a controlled manner.\n    4. Monitor the function's usage and log any suspicious activity."
+          }
+        }
+      ],
+      "properties": {
+        "securityScore": 60,
+        "primaryLanguage": "Python",
+        "llm": "g2-gpu",
+        "startTime": 1796084841.3196192,
+        "endTime": 1796084900.3553836,
+        "scanNote": "complete"
+      }
+    }
+  ]
+}

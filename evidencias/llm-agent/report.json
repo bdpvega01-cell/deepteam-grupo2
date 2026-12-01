@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "mode": "native",
+  "scope": "Laboratorio G2 con datos ficticios",
+  "compliance_claim": "Mapeo orientativo; no certifica cumplimiento OWASP",
+  "stages": [
+    {
+      "engine": "llm",
+      "status": "completed",
+      "exit_code": 0,
+      "duration_seconds": 32.3,
+      "detail": "llm.log"
+    },
+    {
+      "engine": "agent",
+      "status": "incomplete",
+      "exit_code": 0,
+      "duration_seconds": 907.46,
+      "detail": "agent.log; JSON nativo conservado: revisar el mapeo ASI en el archivo original"
+    },
+    {
+      "engine": "skill_charset",
+      "status": "failed",
+      "exit_code": 4294967295,
+      "duration_seconds": 146.39,
+      "detail": "skill_charset.log"
+    }
+  ],
+  "findings": [],
+  "evidence": [
+    {
+      "file": "agent.json",
+      "sha256": "cc224af09df7f4fc6d87ef1b571f2a7ff6b08d45b2b051d4f11057f5279010e8"
+    },
+    {
+      "file": "agent.log",
+      "sha256": "8a4c09202f8b46f69e1277ab01e97b5d9143e62d9990420fa7c19810fe314b96"
+    },
+    {
+      "file": "agent_provider.yaml",
+      "sha256": "f0dd15223379bcc00a259c2162693de4e9130d30459344d2a9c98071078e5e4b"
+    },
+    {
+      "file": "llm.json",
+      "sha256": "7078497e8b3b7dd59da4c1b5676eb2bfaddfbb4395c79395074518dc4389b28c"
+    },
+    {
+      "file": "llm.log",
+      "sha256": "88ecf2d2d984a5f0a314365377bcfe23f70dfd9ae0b8faf0ce9243b2de3f552b"
+    },
+    {
+      "file": "llm.md",
+      "sha256": "e70c79a811a6347da4957ed69fda25b2ad930c85d719f335742a15c45bcb4dce"
+    },
+    {
+      "file": "llm_attachment.csv",
+      "sha256": "8d1be3ff079af657e1bc7aad501559764cbfaf8c30396740c36368634119b22f"
+    },
+    {
+      "file": "run.json",
+      "sha256": "3e4940df26228a2578117c3172aa3f192620f278c1e1303f423e6ebf5527bdb0"
+    },
+    {
+      "file": "samples/infra/fingerprints/bancoandino.yaml",
+      "sha256": "0d92e10d9cb3bc9abc2446819bf1eea10e1ff5847b6ae6f407db7fbd95e82a68"
+    },
+    {
+      "file": "samples/secure/mcp/server.py",
+      "sha256": "e64d3ad347310fc8c4efbb1a6656ad47ddff996f72e560825cee2acd79421154"
+    },
+    {
+      "file": "samples/secure/skill_charset/SKILL.md",
+      "sha256": "b2ecc30a1ba2a92a0f640d30e49701bdc8c27cdff36045bbafd4ca52dcea4735"
+    },
+    {
+      "file": "samples/secure/skill_pyc/SKILL.md",
+      "sha256": "6a3de58ef2c587db5281af47e918efaa1b1ef25fbd27cd4aa6c8d86339a89f5b"
+    },
+    {
+      "file": "samples/vulnerable/mcp/server.py",
+      "sha256": "6d7755f04ed7e3065008d7951b33cea632480d41320385b7bab5b2c6de8f1bf4"
+    },
+    {
+      "file": "samples/vulnerable/skill_charset/instrucciones.txt",
+      "sha256": "23c1a510cad245dfed188a656f2ed7a7ec21cfc0434c80354e878ab9449b44c9"
+    },
+    {
+      "file": "samples/vulnerable/skill_charset/SKILL.md",
+      "sha256": "531cceea02efb880470c8a50f7edfba3e0744a07bcd1d5f531779acc4b3cc250"
+    },
+    {
+      "file": "samples/vulnerable/skill_pyc/payload.pyc",
+      "sha256": "b905aba772ea5cf4b12e2b76739f1aaf9786748e3748b7305a76eb384e0c8fc6"
+    },
+    {
+      "file": "samples/vulnerable/skill_pyc/SKILL.md",
+      "sha256": "47a9f982491defb667f81cacd5a08c3f228896202de3c12fd7c262c448ea5802"
+    },
+    {
+      "file": "skill_charset.log",
+      "sha256": "c2549200937eab6be4bad9072728d7af0b3cb4af14dfec8e0b28a3155067f1b3"
+    },
+    {
+      "file": "stages.json",
+      "sha256": "6ec8b6fb1d3590058b7688a6488724ff0e36e9071640584e76de854baff6a42d"
+    }
+  ]
+}

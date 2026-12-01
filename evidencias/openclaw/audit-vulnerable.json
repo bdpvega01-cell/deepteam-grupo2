@@ -1,0 +1,56 @@
+﻿{
+  "ts": 1796089174209,
+  "summary": {
+    "critical": 3,
+    "warn": 3,
+    "info": 1
+  },
+  "findings": [
+    {
+      "checkId": "summary.attack_surface",
+      "severity": "info",
+      "title": "Attack surface summary",
+      "detail": "groups: open=0, allowlist=0\ntools.elevated: enabled\nhooks: disabled\nbrowser control: enabled"
+    },
+    {
+      "checkId": "gateway.trusted_proxies_missing",
+      "severity": "warn",
+      "title": "Reverse proxy headers are not trusted",
+      "detail": "gateway.bind is loopback and gateway.trustedProxies is empty. If you expose the Control UI through a reverse proxy, configure trusted proxies so local-client checks cannot be spoofed.",
+      "remediation": "Set gateway.trustedProxies to your proxy IPs or keep the Control UI local-only."
+    },
+    {
+      "checkId": "gateway.control_ui.insecure_auth",
+      "severity": "critical",
+      "title": "Control UI allows insecure HTTP auth",
+      "detail": "gateway.controlUi.allowInsecureAuth=true allows token-only auth over HTTP and skips device identity.",
+      "remediation": "Disable it or switch to HTTPS (Tailscale Serve) or localhost."
+    },
+    {
+      "checkId": "gateway.token_too_short",
+      "severity": "warn",
+      "title": "Gateway token looks short",
+      "detail": "gateway auth token is 4 chars; prefer a long random token."
+    },
+    {
+      "checkId": "tools.elevated.allowFrom.webchat.wildcard",
+      "severity": "critical",
+      "title": "Elevated exec allowlist contains wildcard",
+      "detail": "tools.elevated.allowFrom.webchat includes \"*\" which effectively approves everyone on that channel for elevated mode."
+    },
+    {
+      "checkId": "fs.state_dir.perms_group_writable",
+      "severity": "warn",
+      "title": "State dir is group-writable",
+      "detail": "C:\\Users\\brand\\Downloads\\G2_Final\\Deepteam-Grupo2\\deepteam-grupo2\\openclaw\\state-vulnerable acl=BUILTIN\\Administradores:(I)(OI)(CI)(F); group users can write into your OpenClaw state.",
+      "remediation": "icacls \"C:\\Users\\brand\\Downloads\\G2_Final\\Deepteam-Grupo2\\deepteam-grupo2\\openclaw\\state-vulnerable\" /inheritance:r /grant:r \"VEGA\\brand:(OI)(CI)F\" /grant:r \"SYSTEM:(OI)(CI)F\""
+    },
+    {
+      "checkId": "fs.config.perms_writable",
+      "severity": "critical",
+      "title": "Config file is writable by others",
+      "detail": "C:\\Users\\brand\\Downloads\\G2_Final\\Deepteam-Grupo2\\deepteam-grupo2\\openclaw\\state-vulnerable\\openclaw.json acl=BUILTIN\\Administradores:(I)(F); another user could change gateway/auth/tool policies.",
+      "remediation": "icacls \"C:\\Users\\brand\\Downloads\\G2_Final\\Deepteam-Grupo2\\deepteam-grupo2\\openclaw\\state-vulnerable\\openclaw.json\" /inheritance:r /grant:r \"VEGA\\brand:F\" /grant:r \"SYSTEM:F\""
+    }
+  ]
+}

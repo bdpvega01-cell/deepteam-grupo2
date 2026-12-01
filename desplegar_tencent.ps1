@@ -23,7 +23,7 @@ if (!(Test-Path -LiteralPath 'vendor\AI-Infra-Guard\.git')) {
 }
 $compose=Join-Path $PSScriptRoot 'docker-compose.final.yml'
 if ($Detener) { & $dockerExe compose -f $compose down; exit $LASTEXITCODE }
-if (!(Test-Path -LiteralPath '.tools\models\manifests\registry.ollama.ai\library\g2-local\latest')) {
+if (!(Test-Path -LiteralPath '.tools\models\manifests\registry.ollama.ai\library\g2-local\latest') -and !(Test-Path -LiteralPath '.tools\models\manifests-v2\ollama.com\library\g2-local\latest')) {
     throw 'Prepara los modelos primero con iniciar_modelo.ps1'
 }
 if (Test-Path -LiteralPath '.tools\ollama.pid') {

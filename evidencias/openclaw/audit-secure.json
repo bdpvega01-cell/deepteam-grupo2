@@ -1,0 +1,16 @@
+﻿{
+  "ts": 1796089184194,
+  "summary": {
+    "critical": 0,
+    "warn": 0,
+    "info": 1
+  },
+  "findings": [
+    {
+      "checkId": "summary.attack_surface",
+      "severity": "info",
+      "title": "Attack surface summary",
+      "detail": "groups: open=0, allowlist=0\ntools.elevated: disabled\nhooks: disabled\nbrowser control: enabled"
+    }
+  ]
+}

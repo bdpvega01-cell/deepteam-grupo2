@@ -1,0 +1,5 @@
+{
+  "profile": "secure",
+  "scope": "Preprocesamiento estático y política G2; sin auditoría LLM",
+  "model": null
+}

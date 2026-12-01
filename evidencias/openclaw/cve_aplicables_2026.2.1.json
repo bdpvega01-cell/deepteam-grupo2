@@ -1,0 +1,12 @@
+{
+  "version": "2026.2.1",
+  "total_candidatos": 737,
+  "aplican": 666,
+  "por_severidad": {
+    "MEDIUM": 350,
+    "HIGH": 250,
+    "LOW": 45,
+    "CRITICAL": 21
+  },
+  "no_evaluables": 0
+}

@@ -1,0 +1,13 @@
+info:
+  name: bancoandino-lab
+  author: Grupo 2
+  severity: info
+  desc: Identificacion del laboratorio ficticio G2, sin atribuir CVE
+  metadata:
+    product: bancoandino-lab
+    vendor: grupo2
+http:
+  - method: GET
+    path: '/health'
+    matchers:
+      - body="G2"
